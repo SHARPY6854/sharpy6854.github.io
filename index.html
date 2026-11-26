@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jihwan Lim | Nuclear Thermal-Hydraulics</title>
+<meta name="description" content="Jihwan Lim, nuclear engineering student at Hanyang University. Research on pebble-bed reactor thermal-hydraulics: DEM, CFD, and PIV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1b2330;
+    --muted: #5b6676;
+    --line: #e3e7ee;
+    --bg: #fbfbf9;
+    --card: #ffffff;
+    --accent: #1f3a5f;
+    --accent-soft: #e8eef6;
+    --gold: #b8862b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--accent); }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(251,251,249,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 960px; margin: 0 auto; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .brand { font-family: "Source Serif 4", serif; font-weight: 700; font-size: 18px; color: var(--ink); border: none; }
+  .nav-links a { margin-left: 22px; font-size: 14px; color: var(--muted); border: none; }
+  .nav-links a:hover { color: var(--accent); }
+
+  main { max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
+  section { padding: 64px 0 8px; }
+  h2 {
+    font-family: "Source Serif 4", serif; font-size: 28px; font-weight: 700;
+    margin-bottom: 28px; display: flex; align-items: center; gap: 14px;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  h3 { font-family: "Source Serif 4", serif; font-size: 20px; font-weight: 600; line-height: 1.35; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 200px 1fr; gap: 44px; align-items: center; padding-top: 72px; }
+  .avatar {
+    width: 200px; height: 200px; border-radius: 50%;
+    background: var(--accent-soft); overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    border: 4px solid #fff; box-shadow: 0 6px 24px rgba(31,58,95,0.12);
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .avatar span { font-family: "Source Serif 4", serif; font-size: 64px; color: var(--accent); font-weight: 600; }
+  .hero h1 { font-family: "Source Serif 4", serif; font-size: 44px; line-height: 1.1; margin-bottom: 6px; }
+  .hero .ko { font-size: 18px; color: var(--muted); font-weight: 400; margin-left: 8px; }
+  .hero .role { font-size: 17px; color: var(--accent); font-weight: 500; margin-bottom: 16px; }
+  .hero p { color: var(--muted); max-width: 620px; }
+  .links { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 500;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.primary:hover { background: #16304f; color: #fff; }
+  .btn svg { width: 16px; height: 16px; }
+
+  .interests { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-size: 13px; padding: 4px 12px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+
+  /* news */
+  .news li { list-style: none; display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .news .date { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .award { color: var(--gold); font-weight: 600; }
+
+  /* research */
+  .research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .rcard {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    display: flex; flex-direction: column; transition: box-shadow .2s, transform .2s;
+  }
+  .rcard:hover { box-shadow: 0 10px 30px rgba(27,35,48,0.08); transform: translateY(-2px); }
+  .rcard .fig { height: 170px; background: #f2f5f9; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--line); }
+  .rcard .fig img { width: 100%; height: 100%; object-fit: cover; }
+  .rcard .body { padding: 20px 22px 22px; }
+  .rcard h3 { margin-bottom: 8px; }
+  .rcard p { color: var(--muted); font-size: 15px; }
+  .rcard .methods { margin-top: 12px; font-size: 13px; color: var(--accent); font-weight: 500; }
+
+  /* timeline */
+  .timeline .item { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .timeline .when { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 3px; }
+  .timeline .what h3 { font-size: 18px; }
+  .timeline .what p { color: var(--muted); font-size: 15px; }
+
+  /* pubs */
+  .pub { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .pub .title { font-weight: 600; }
+  .pub .meta { color: var(--muted); font-size: 15px; }
+  .pub .me { text-decoration: underline; text-underline-offset: 3px; }
+  .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+  .badge.gold { background: #fbf1dc; color: var(--gold); font-weight: 600; }
+  .badge.blue { background: var(--accent-soft); color: var(--accent); }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .skill { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .skill h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+  .skill p { font-size: 15px; }
+
+  /* contact */
+  .contact { background: var(--accent); color: #fff; border-radius: 16px; padding: 36px 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .contact h3 { color: #fff; font-size: 24px; margin-bottom: 4px; }
+  .contact p { color: #c9d5e6; }
+  .contact .btn { background: #fff; color: var(--accent); border-color: #fff; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 40px 0; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; text-align: center; gap: 24px; padding-top: 48px; }
+    .avatar { margin: 0 auto; width: 150px; height: 150px; }
+    .hero p { margin: 0 auto; }
+    .links, .interests { justify-content: center; }
+    .hero h1 { font-size: 34px; }
+    .research-grid, .skills { grid-template-columns: 1fr; }
+    .timeline .item, .news li { grid-template-columns: 1fr; gap: 2px; }
+    .nav-links { display: none; }
+    .contact { padding: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#">Jihwan Lim</a>
+    <div class="nav-links">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="avatar">
+      <!-- 사진 넣을 때: images/profile.jpg 를 올리고 아래 span 대신 <img src="images/profile.jpg" alt="Jihwan Lim"> 사용 -->
+      <span>JL</span>
+    </div>
+    <div>
+      <h1>Jihwan Lim<span class="ko">임지환</span></h1>
+      <div class="role">Nuclear Engineering, Hanyang University</div>
+      <p>
+        I am a senior undergraduate in Nuclear Engineering at Hanyang University and an undergraduate
+        research intern in the Thermal-Hydraulics Laboratory led by Prof. Minseop Song.
+        My research focuses on the thermal-hydraulics of pebble-bed reactors, combining
+        discrete element method (DEM) packing simulations, particle-resolved CFD, and
+        refractive-index-matched PIV experiments. I plan to begin graduate studies in 2027.
+      </p>
+      <div class="interests">
+        <span class="tag">Pebble-Bed Reactors</span>
+        <span class="tag">CFD</span>
+        <span class="tag">DEM</span>
+        <span class="tag">PIV</span>
+        <span class="tag">SMR / MMR</span>
+      </div>
+      <div class="links">
+        <!-- CV: cv.pdf 를 저장소에 올린 뒤 아래 주석을 풀면 버튼이 생김
+        <a class="btn primary" href="cv.pdf" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Download CV
+        </a>
+        -->
+        <a class="btn primary" href="mailto:ljh6854@hanyang.ac.kr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          Email
+        </a>
+        <a class="btn" href="https://github.com/SHARPY6854" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 015.8 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0023.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ NEWS ============ -->
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="date">Nov 2026</span><span><span class="award">Best Poster Award</span> at the KNS Autumn Meeting 2026 (Gyeongju) for our full-core DEM study of pebble wear in the AVR core.</span></li>
+      <li><span class="date">Nov 2026</span><span>Started extending FCC pebble-bed blockage analysis to LES with nekRS.</span></li>
+      <li><span class="date">Jun 2026</span><span>Presented our paper on bridge and overlap contact modeling for pebble-bed CFD at the ANS Annual Conference.</span></li>
+      <li><span class="date">2025</span><span>Joined the Thermal-Hydraulics Laboratory at Hanyang University as an undergraduate research intern.</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section id="research">
+    <h2>Research</h2>
+    <div class="research-grid">
+
+      <article class="rcard">
+        <div class="fig">
+          <!-- 그림 교체: <img src="images/dem-wear.jpg" alt=""> -->
+          <svg viewBox="0 0 300 170" width="100%" height="100%">
+            <rect width="300" height="170" fill="#f2f5f9"/>
+            <g fill="#ffffff" stroke="#1f3a5f" stroke-width="1.5">
+              <circle cx="70" cy="125" r="22"/><circle cx="114" cy="125" r="22"/><circle cx="158" cy="125" r="22"/><circle cx="202" cy="125" r="22"/><circle cx="246" cy="125" r="22"/>
+              <circle cx="92" cy="87" r="22"/><circle cx="136" cy="87" r="22"/><circle cx="224" cy="87" r="22"/>
+              <circle cx="114" cy="49" r="22"/><circle cx="202" cy="49" r="22"/>
+            </g>
+            <circle cx="180" cy="87" r="22" fill="#f4d9a8" stroke="#b8862b" stroke-width="1.5"/>
+            <circle cx="158" cy="49" r="22" fill="#f4d9a8" stroke="#b8862b" stroke-width="1.5"/>
+            <g fill="#b8862b"><circle cx="168" cy="70" r="2"/><circle cx="174" cy="66" r="1.5"/><circle cx="164" cy="64" r="1.3"/></g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Pebble Wear and Graphite Dust in Pebble-Bed Cores</h3>
+          <p>Full-core DEM simulation of about 100,000 circulating pebbles in the AVR reactor to map
+             packing structure and where sliding wear and collisions generate graphite dust, as a basis
+             for dust transport analysis.</p>
+          <div class="methods">LIGGGHTS (DEM), Archard wear model, ANSYS Fluent</div>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="fig">
+          <svg viewBox="0 0 300 170" width="100%" height="100%">
+            <rect width="300" height="170" fill="#f2f5f9"/>
+            <g fill="#ffffff" stroke="#1f3a5f" stroke-width="1.5">
+              <circle cx="95" cy="85" r="40"/><circle cx="205" cy="85" r="40"/>
+            </g>
+            <rect x="130" y="72" width="40" height="26" fill="#e8eef6" stroke="#1f3a5f" stroke-width="1.5"/>
+            <line x1="40" y1="85" x2="260" y2="85" stroke="#1f3a5f" stroke-dasharray="4 4" stroke-width="1"/>
+            <text x="150" y="150" text-anchor="middle" font-family="Source Serif 4, serif" font-size="13" fill="#5b6676">bridge / overlap / gap / chamfer</text>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Contact Modeling in Particle-Resolved Pebble-Bed CFD</h3>
+          <p>How the treatment of pebble-to-pebble contact points (overlap, bridge, gap, chamfer)
+             affects porosity, velocity distribution, and pressure drop when the mean porosity is held equal.</p>
+          <div class="methods">DEM packing, Fluent Meshing, k-&omega; SST, KTA correlation</div>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="fig">
+          <svg viewBox="0 0 300 170" width="100%" height="100%">
+            <rect width="300" height="170" fill="#f2f5f9"/>
+            <g fill="#ffffff" stroke="#1f3a5f" stroke-width="1.5">
+              <circle cx="80" cy="50" r="26"/><circle cx="80" cy="120" r="26"/>
+              <circle cx="150" cy="85" r="26"/>
+              <circle cx="220" cy="50" r="26"/><circle cx="220" cy="120" r="26"/>
+            </g>
+            <path d="M 106 85 Q 128 85 124 85" stroke="none"/>
+            <rect x="176" y="75" width="18" height="20" fill="#5b6676"/>
+            <g stroke="#3d79b8" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+              <path d="M 20 85 L 110 85"/>
+              <path d="M 176 70 Q 190 40 210 85" stroke-dasharray="3 3"/>
+            </g>
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#3d79b8"/></marker></defs>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Flow Blockage in Pebble Beds with PIV Validation</h3>
+          <p>Particle-resolved URANS of local flow redistribution caused by channel blockage in an
+             FCC pebble bed, validated with refractive-index-matched PIV on a 3D-printed test section.</p>
+          <div class="methods">URANS, RIM-PIV, SLA 3D printing, nekRS LES</div>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="fig">
+          <svg viewBox="0 0 300 170" width="100%" height="100%">
+            <rect width="300" height="170" fill="#f2f5f9"/>
+            <path d="M 20 65 L 90 65 L 110 78 L 110 92 L 90 105 L 20 105 Z" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.5"/>
+            <path d="M 110 78 Q 170 50 280 30 L 280 140 Q 170 120 110 92 Z" fill="#e8eef6"/>
+            <ellipse cx="150" cy="85" rx="6" ry="16" fill="none" stroke="#b8862b" stroke-width="2"/>
+            <text x="150" y="155" text-anchor="middle" font-family="Source Serif 4, serif" font-size="13" fill="#5b6676">high-pressure steam jet</text>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>High-Pressure Steam Discharge Jets</h3>
+          <p>CFD of saturated steam jets released from high-pressure systems, evaluating free-jet
+             dynamic pressure and thrust to support scaled experiments for SMR safety.</p>
+          <div class="methods">ANSYS Fluent, compressible flow</div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section id="publications">
+    <h2>Publications &amp; Presentations</h2>
+
+    <div class="pub">
+      <div class="title">Full-Core DEM Simulation of an AVR Pebble Bed: Spatial Characterization of Packing Structure and Spatial Localization of Pebble Wear
+        <span class="badge gold">Best Poster Award</span></div>
+      <div class="meta"><span class="me">J. Lim</span>, S. Hong, M. Song.
+        Transactions of the Korean Nuclear Society Autumn Meeting, Gyeongju, Korea, October 2026. (Poster, first author and presenter)</div>
+    </div>
+
+    <div class="pub">
+      <div class="title"><a href="https://www.ans.org/pubs/transactions/article-60800/" target="_blank">Optimization of Modeling Parameters in Bridge and Overlap Methods for Stable and Accurate Simulations of Flow in Pebble-Bed Core Flow</a>
+        <span class="badge blue">Oral, presented</span></div>
+      <div class="meta">S. Hong, <span class="me">J. Lim</span>, M. Song.
+        Transactions of the American Nuclear Society, Vol. 134, No. 1, pp. 796&ndash;799, ANS Annual Conference, Denver, USA, June 2026.</div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section id="education">
+    <h2>Education &amp; Experience</h2>
+    <div class="timeline">
+      <div class="item">
+        <div class="when">2025 &ndash; Present</div>
+        <div class="what">
+          <h3>Undergraduate Research Intern</h3>
+          <p>Thermal-Hydraulics Laboratory, Hanyang University (Advisor: Prof. Minseop Song)</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">2025 &ndash; 2027 (exp.)</div>
+        <div class="what">
+          <h3>B.S. in Nuclear Engineering</h3>
+          <p>Hanyang University, Seoul (transfer admission, GPA 3.81 / 4.5)</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">2024 &ndash; 2025</div>
+        <div class="what">
+          <h3>B.B.A. in Business Administration</h3>
+          <p>Academic Credit Bank System, Ministry of Education, Korea</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">2021 &ndash; 2022</div>
+        <div class="what">
+          <h3>Military Service</h3>
+          <p>Republic of Korea Navy</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">2020 &ndash; 2023</div>
+        <div class="what">
+          <h3>Energy Engineering (coursework)</h3>
+          <p>Dankook University</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">
+        <h4>Simulation</h4>
+        <p>ANSYS Fluent, Fluent Meshing, SpaceClaim, LIGGGHTS, Cardinal (MOOSE + nekRS)</p>
+      </div>
+      <div class="skill">
+        <h4>Experiment</h4>
+        <p>2D PIV, refractive-index matching, SLA 3D printing (Formlabs), schlieren optics</p>
+      </div>
+      <div class="skill">
+        <h4>Programming</h4>
+        <p>Python, IronPython scripting for CAD automation, ParaView, Linux / WSL<br><span style="color:var(--muted);font-size:14px">English: OPIc IH</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="contact">
+      <div>
+        <h3>Get in touch</h3>
+        <p>Thermal-Hydraulics Laboratory, Department of Nuclear Engineering, Hanyang University, Seoul, Korea</p>
+      </div>
+      <a class="btn" href="mailto:ljh6854@hanyang.ac.kr">ljh6854@hanyang.ac.kr</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>&copy; 2026 Jihwan Lim. Last updated November 2026.</footer>
+
+</body>
+</html>
